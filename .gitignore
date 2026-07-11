@@ -1,0 +1,37 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Virtual Environments
+venv/
+.venv/
+env/
+
+# IDE / VS Code files
+.vscode/
+.idea/
+
+# Project-specific large datasets (Ignore raw and cleaned data files)
+data/
+data/malicious_phish.csv
+data/cleaned_malicious_phish.csv
+
+# Serialized models and large binary files (Generated locally via train_model.py)
+models/*.pkl
+models/model.pkl
+models/vectorizer.pkl
+
+# Generated evaluation plots and figures
+class_distribution.png
+confusion_matrix.png
+accuracy_graph.png
+feature_importance.png
+
+# Temporary debug / scratch directories
+scratch/

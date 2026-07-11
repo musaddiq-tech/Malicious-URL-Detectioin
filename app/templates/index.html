@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-Based Malicious URL Detector - Scan web addresses for phishing, malware, and defaced domains in real-time using advanced machine learning models.">
+    <title>AI-Based Malicious URL Detector | Cyber Threat Sentinel</title>
+    <!-- Google Fonts: Outfit & Space Grotesk for a cyber/tech look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for modern visual icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="cyber-background-glow"></div>
+    
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fa-solid fa-shield-halved cyber-glow-icon"></i>
+                <span>SENTINEL<span class="highlight">AI</span></span>
+            </div>
+            <div class="badge">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>ML Model Active</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <section class="hero-section">
+            <h1 id="main-title">AI-Based Malicious URL Detection</h1>
+            <p class="subtitle">
+                Protect your digital environment. Input any URL to analyze it instantly for phishing, malware, and defacement vulnerabilities using machine learning classification.
+            </p>
+        </section>
+
+        <!-- Main Interaction Area -->
+        <section class="scanner-container">
+            <div class="glass-card scanner-card">
+                <div class="scanner-header">
+                    <i class="fa-solid fa-terminal prompt-icon"></i>
+                    <h2>Scan Network Address</h2>
+                </div>
+                
+                <form id="url-scan-form" onsubmit="return false;">
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-link input-icon"></i>
+                        <input 
+                            type="text" 
+                            id="url-input" 
+                            placeholder="Enter domain or full URL (e.g., phishing-update-bank.com/login)..." 
+                            required 
+                            autocomplete="off"
+                        >
+                        <button type="submit" id="scan-button" class="btn btn-primary">
+                            <span class="btn-text">Analyze URL</span>
+                            <i class="fa-solid fa-wand-magic-sparkles btn-icon"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Loading Animation -->
+                <div id="loader" class="loader-container hidden">
+                    <div class="cyber-spinner"></div>
+                    <p>Decrypting URL tokens and applying classifier weights...</p>
+                </div>
+
+                <!-- Result Card -->
+                <div id="result-card" class="result-card hidden">
+                    <div class="result-header">
+                        <div class="result-title-group">
+                            <span class="label-heading">Detection Result</span>
+                            <h3 id="result-status">Safe</h3>
+                        </div>
+                        <div id="result-icon-container" class="result-icon-box">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="result-body">
+                        <div class="result-row">
+                            <span class="metric-label">Analyzed URL:</span>
+                            <span id="scanned-url" class="metric-value url-text"></span>
+                        </div>
+                        <div class="result-row">
+                            <span class="metric-label">Threat Classification:</span>
+                            <span id="threat-category" class="metric-value"></span>
+                        </div>
+                        <div class="result-row confidence-row">
+                            <div class="confidence-labels">
+                                <span class="metric-label">Prediction Confidence:</span>
+                                <span id="confidence-percentage" class="metric-value bold">98.5%</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div id="confidence-bar" class="progress-bar-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Information Cards -->
+        <section class="info-section">
+            <div class="grid-container">
+                <div class="glass-card info-card">
+                    <div class="card-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <h3>TF-IDF Feature Mapping</h3>
+                    <p>URLs are split using a custom tokenizer, extracting structural substrings (domain, path, parameters). TF-IDF assigns relative importance weights to these tokens, filtering out noise.</p>
+                </div>
+                <div class="glass-card info-card">
+                    <div class="card-icon"><i class="fa-solid fa-gears"></i></div>
+                    <h3>Ensemble Classification</h3>
+                    <p>Uses an optimized, serialized machine learning model trained on over 600,000 instances to match features against known cyber threat footprints.</p>
+                </div>
+                <div class="glass-card info-card">
+                    <div class="card-icon"><i class="fa-solid fa-shield-virus"></i></div>
+                    <h3>Multi-Class Coverage</h3>
+                    <p>Identifies and labels URLs as Safe (Benign), Phishing scams, hosting Malware, or hacked web pages altered via web Defacement.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="footer-container">
+            <p>&copy; 2026 SentinelAI. All Rights Reserved. CSE Final-Year Project.</p>
+            <div class="footer-links">
+                <span>Production Quality Demo</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Script -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
